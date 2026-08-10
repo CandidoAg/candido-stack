@@ -4,6 +4,7 @@ import cvEn from '../data/cv-en.json';
 import { Layers } from 'lucide-react';
 import { Icon } from 'astro-icon/components';
 import { getIconName } from '../utils/icons';
+import Image from 'astro/components/Image.astro';
 
 interface Tag {
   name: string;
@@ -62,8 +63,20 @@ const getPartitionedTags = (tags: Tag[], isFeatured: boolean) => {
                   <div class="relative group/logo">
                     {hasImage ? (
                       <a href={project.link} target="_blank" rel="noopener noreferrer" data-project-link class="block overflow-hidden rounded-2xl border border-zinc-100 dark:border-white/5 shadow-md hover:shadow-cyan-500/20 transition-all duration-500">
-                        <img src={`${project.image}-light.webp`} alt={project.title} width="400" height="400" class="object-cover dark:hidden group-hover/logo:scale-110 transition-transform duration-500" />
-                        <img src={`${project.image}-dark.webp`} alt={project.title} width="400" height="400" class="object-cover hidden dark:block group-hover/logo:scale-110 transition-transform duration-500" />
+                        <Image
+                          src={`${project.image}-light.webp`} 
+                          alt={project.title} 
+                          width="400" 
+                          height="400" 
+                          class="object-cover dark:hidden group-hover/logo:scale-110 transition-transform duration-500" 
+                        />
+                        <Image
+                          src={`${project.image}-dark.webp`} 
+                          alt={project.title} 
+                          width="400" 
+                          height="400" 
+                          class="object-cover hidden dark:block group-hover/logo:scale-110 transition-transform duration-500"
+                        />
                       </a>
                     ) : (
                       <div class="p-4 bg-zinc-50 border-zinc-100 text-cyan-800 dark:bg-zinc-950/50 dark:border-white/5 dark:text-cyan-500 rounded-2xl group-hover:scale-110 transition-all duration-500">

@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import HeroActions from './HeroActions.astro';
 import cvEs from '../data/cv.json';
 import cvEn from '../data/cv-en.json';
+import { Image } from 'astro:assets';
 
 // Pasamos ambos datos al JSON para que el cliente los tenga
 const translations = {
@@ -63,11 +64,13 @@ const translations = {
         <div class="relative w-full max-w-[320px] md:max-w-[400px] aspect-square rounded-[2rem] overflow-hidden 
           bg-zinc-100  dark:to-zinc-950 dark:border-white/10 
           shadow-2xl transition-all duration-500 group">
-          <img 
-            src="/images/avatar.webp" 
+
+          <Image 
+            src="/images/avatar.webp"
             alt="Cándido Icon" 
-            width="400" 
-            height="400"
+            width={400} 
+            height={400}
+            loading="eager"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
         </div>
