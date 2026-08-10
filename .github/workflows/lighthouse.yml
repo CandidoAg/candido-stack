@@ -5,7 +5,7 @@ on:
     branches: [ main ]
 
 jobs:
-lhci:
+  lhci:
     name: Lighthouse Audit
     runs-on: ubuntu-latest
     steps:
