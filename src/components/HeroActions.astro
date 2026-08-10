@@ -11,7 +11,7 @@ const { isFooter } = Astro.props;
         class="p-3 bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-white/10
           text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400
           rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-        title="Email">
+        title="Email" aria-label="Email">
         <Icon name="lucide:mail" size={20} />
       </a>
     )}
@@ -21,7 +21,7 @@ const { isFooter } = Astro.props;
         class="p-3 bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-white/10
           text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400
           rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-        title="LinkedIn">
+        title="LinkedIn" aria-label="LinkedIn">
         <Icon name="lucide:linkedin" size={20} />
       </a>
     )}
@@ -31,7 +31,7 @@ const { isFooter } = Astro.props;
         class="p-3 bg-white dark:bg-zinc-800/50 border border-zinc-200 dark:border-white/10
           text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400
           rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-        title="GitHub">
+        title="GitHub" aria-label="GitHub">
         <Icon name="lucide:github" size={20} />
       </a>
     )}
@@ -41,7 +41,8 @@ const { isFooter } = Astro.props;
           class="inline-flex items-center gap-2 md:px-6 px-4 py-3
             bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 
             hover:bg-cyan-600 dark:hover:bg-cyan-400
-            rounded-xl transition-all duration-300 hover:-translate-y-1 font-medium">
+            rounded-xl transition-all duration-300 hover:-translate-y-1 font-medium"
+            aria-label="Ver CV">
           <span>Ver CV</span>
           <Icon name="lucide:external-link" size={16} class="opacity-70" />
         </a>
