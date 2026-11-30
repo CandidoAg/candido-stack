@@ -22,14 +22,14 @@ interface ExperienceItem {
   tags?: { name: string; category: string }[];
 }
 
-const experience = locale === 'en_US' ? cvEn.experience as ExperienceItem[] : cvEs.experience as ExperienceItem[];
+const experience = locale === 'en_US' ? (cvEn.experience as ExperienceItem[]) : (cvEs.experience as ExperienceItem[]);
 const experienceEn = cvEn.experience as ExperienceItem[];
 
 const calculateDuration = (period: string, locale: string) => {
   const months: Record<string, number> = {
     'ene': 0, 'feb': 1, 'mar': 2, 'abr': 3, 'may': 4, 'jun': 5,
     'jul': 6, 'ago': 7, 'sept': 8, 'oct': 9, 'nov': 10, 'dic': 11,
-    'jan': 0, 'sep': 8 
+    'jan': 0, 'sep': 8
   };
 
   const parseDate = (dateStr: string) => {
@@ -37,11 +37,13 @@ const calculateDuration = (period: string, locale: string) => {
     if (cleanStr.includes('present') || cleanStr.includes('presente')) return new Date();
     
     const [monthStr, yearStr] = cleanStr.split(' ');
-    const month = months[monthStr.replace('.', '')] || 0;
-    return new Date(parseInt(yearStr), month);
+    const month = months[monthStr.replace('.', '')] ?? 0;
+    return new Date(parseInt(yearStr, 10), month);
   };
 
   const [startStr, endStr] = period.split('—');
+  if (!startStr || !endStr) return '';
+
   const startDate = parseDate(startStr);
   const endDate = parseDate(endStr);
 
@@ -53,7 +55,6 @@ const calculateDuration = (period: string, locale: string) => {
     monthsDiff += 12;
   }
 
-  // Formateo de salida basado en locale
   const isEnglish = locale === 'en_US';
   const yearsPart = years > 0 ? `${years} ${years === 1 ? (isEnglish ? 'year' : 'año') : (isEnglish ? 'years' : 'años')}` : '';
   const monthsPart = monthsDiff > 0 ? `${monthsDiff} ${monthsDiff === 1 ? (isEnglish ? 'month' : 'mes') : (isEnglish ? 'months' : 'meses')}` : '';
@@ -73,7 +74,7 @@ const calculateDuration = (period: string, locale: string) => {
         </h2>
       </div>
 
-      <div class="absolute left-4 md:left-1/2  h-[calc(100%-5rem)] md:h-[calc(100%-3rem)] w-px bg-zinc-300 dark:bg-white/10"></div>
+      <div class="absolute left-4 md:left-1/2 h-[calc(100%-5rem)] md:h-[calc(100%-3rem)] w-px bg-zinc-300 dark:bg-white/10"></div>
 
       <div class="space-y-12 md:space-y-16">
         {experience.map((item, index) => {
@@ -95,8 +96,8 @@ const calculateDuration = (period: string, locale: string) => {
                 <div class="timeline-card group cursor-pointer bg-white dark:bg-[#0c0c0c] rounded-2xl shadow-md border border-zinc-200 dark:border-white/[0.08] transition-all duration-300 relative overflow-hidden">
                   
                   <div class="absolute top-0 left-0 h-7 md:h-8 flex items-start">
-                    <svg width={isWork ? "190" : "140"} height="32" viewBox={isWork ? "0 0 190 32": "0 0 140 32"} class={colorClass}>
-                      <polygon points={isWork ? "0,0 190,0 180,16 190,32 0,32": "0,0 140,0 130,16 140,32 0,32"} />
+                    <svg width={isWork ? "190" : "140"} height="32" viewBox={isWork ? "0 0 190 32" : "0 0 140 32"} class={colorClass}>
+                      <polygon points={isWork ? "0,0 190,0 180,16 190,32 0,32" : "0,0 140,0 130,16 140,32 0,32"} />
                     </svg>
                     <div class="absolute inset-0 flex items-center px-3 gap-1.5 text-white font-bold text-[9px] md:text-[10px] uppercase tracking-wider">
                       {isWork ? <Briefcase size={10} strokeWidth={3} /> : <GraduationCap size={10} strokeWidth={3} />}
@@ -122,7 +123,13 @@ const calculateDuration = (period: string, locale: string) => {
                         
                         <div class="text-zinc-600 dark:text-zinc-400 text-[11px] md:text-[13px] mt-2 font-medium italic">
                           <span class="not-italic block md:inline" data-es={item.period} data-en={itemEn.period}>{item.period}</span>
-                          <span class="block md:inline md:ml-1 not-italic font-bold text-zinc-500 dark:text-zinc-500" data-es={`(${calculateDuration(item.period, 'es_ES')})`} data-en={`(${calculateDuration(item.period, 'en_US')})`}>
+                          <span
+                            class="block md:inline md:ml-1 not-italic font-bold text-zinc-500 dark:text-zinc-500 duration-text"
+                            data-period={item.period}
+                            data-period-en={itemEn.period}
+                            data-es={`(${calculateDuration(item.period, 'es_ES')})`}
+                            data-en={`(${calculateDuration(item.period, 'en_US')})`}
+                          >
                             ({calculateDuration(item.period, locale)})
                           </span>
                         </div>
@@ -132,14 +139,12 @@ const calculateDuration = (period: string, locale: string) => {
                     <div class="expand-container grid grid-rows-[0fr] transition-all duration-500 ease-in-out opacity-0 pointer-events-none">
                       <div class="overflow-hidden">
                         <div class="pt-2 mt-4 border-t border-zinc-100 dark:border-white/10">
-                          { item.description && (
+                          {item.description && (
                             <p class="text-zinc-700 dark:text-zinc-400 text-sm leading-relaxed mb-4" data-es={item.description} data-en={itemEn.description}>
                               {item.description}
                             </p>
                           )}
-                          
 
-                          {/* CAMBIO: Lista de detalles estilo imagen */}
                           {item.details && (
                             <ul class="mb-6 space-y-2">
                               {item.details.map((detail, i) => (
@@ -200,6 +205,55 @@ const calculateDuration = (period: string, locale: string) => {
 </style>
 
 <script>
+  const monthsMap: Record<string, number> = {
+    'ene': 0, 'feb': 1, 'mar': 2, 'abr': 3, 'may': 4, 'jun': 5,
+    'jul': 6, 'ago': 7, 'sept': 8, 'oct': 9, 'nov': 10, 'dic': 11,
+    'jan': 0, 'sep': 8
+  };
+
+  function parsePeriodDate(dateStr: string) {
+    const clean = dateStr.trim().toLowerCase();
+    if (clean.includes('present') || clean.includes('presente')) return new Date();
+    const [mStr, yStr] = clean.split(' ');
+    const m = monthsMap[mStr.replace('.', '')] ?? 0;
+    return new Date(parseInt(yStr, 10), m);
+  }
+
+  function formatDuration(period: string, lang: string) {
+    const [startStr, endStr] = period.split('—');
+    if (!startStr || !endStr) return '';
+
+    const start = parsePeriodDate(startStr);
+    const end = parsePeriodDate(endStr);
+
+    let years = end.getFullYear() - start.getFullYear();
+    let monthsDiff = end.getMonth() - start.getMonth();
+
+    if (monthsDiff < 0) {
+      years--;
+      monthsDiff += 12;
+    }
+
+    const isEn = lang === 'en';
+    const yPart = years > 0 ? `${years} ${years === 1 ? (isEn ? 'year' : 'año') : (isEn ? 'years' : 'años')}` : '';
+    const mPart = monthsDiff > 0 ? `${monthsDiff} ${monthsDiff === 1 ? (isEn ? 'month' : 'mes') : (isEn ? 'months' : 'meses')}` : '';
+
+    return [yPart, mPart].filter(Boolean).join(isEn ? ' and ' : ' y ');
+  }
+
+  function updateDurations(lang: string) {
+    document.querySelectorAll<HTMLElement>('#trayectoria .duration-text').forEach((el) => {
+      const rawPeriod = lang === 'en'
+        ? (el.getAttribute('data-period-en') || el.getAttribute('data-period') || '')
+        : (el.getAttribute('data-period') || '');
+      if (rawPeriod) {
+        const formatted = formatDuration(rawPeriod, lang);
+        el.textContent = `(${formatted})`;
+        el.setAttribute(`data-${lang}`, `(${formatted})`);
+      }
+    });
+  }
+
   function setupTimeline() {
     const cards = document.querySelectorAll('.timeline-card');
     
@@ -220,8 +274,10 @@ const calculateDuration = (period: string, locale: string) => {
         const text = el.getAttribute(`data-${lang}`);
         if (text) el.textContent = text;
       });
+      updateDurations(lang);
     };
 
+    window.removeEventListener('language-changed', updateLang);
     window.addEventListener('language-changed', updateLang);
     updateLang();
   }
