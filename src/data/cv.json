@@ -81,6 +81,28 @@
   ],
   "projects": [
     {
+      "title": "OpenNotion",
+      "description": "Entorno de trabajo todo-en-uno estilo Notion con soberanía de datos, editor de bloques enriquecido (BlockNote), autenticación con Auth.js v5, monolito modular en Next.js 16 + Prisma y despliegue automatizado con Docker y GitHub Actions.",
+      "tags": [
+        { "name": "Next.js", "category": "Core Stack", "important": true },
+        { "name": "TypeScript", "category": "Core Stack", "important": true },
+        { "name": "React", "category": "Frontend", "important": true },
+        { "name": "Tailwind CSS", "category": "Frontend", "important": true },
+        { "name": "Prisma", "category": "Data & Ops", "important": true },
+        { "name": "PostgreSQL", "category": "Data & Ops", "important": true },
+        { "name": "Docker", "category": "Data & Ops", "important": true },
+        { "name": "GitHub Actions", "category": "Data & Ops", "important": true },
+        { "name": "Auth.js", "category": "Core Stack" },
+        { "name": "BlockNote", "category": "Frontend" },
+        { "name": "Shadcn UI", "category": "Frontend" },
+        { "name": "pnpm", "category": "Tooling & QA" }
+      ],
+      "github": "https://github.com/CandidoAg/notion-fullstack",
+      "image": "/images/notion",
+      "link": "https://notion-fullstack.vercel.app",
+      "featured": true
+    },
+    {
       "title": "E-Commerce Microservices Platform",
       "description": "Plataforma de comercio electrónico distribuida en Go con API Gateway, seguridad Zero Trust (mitigación BOLA/IDOR), Clean Architecture, orquestación en Kubernetes (Minikube), automatización con scripts inteligentes en PowerShell, túneles seguros con Cloudflare y observabilidad con Grafana/Loki.",
       "tags": [
@@ -96,7 +118,7 @@
       ],
       "github": "https://github.com/CandidoAg/go-ecommerce-microservices",
       "link": "https://github.com/CandidoAg/go-ecommerce-microservices",
-      "featured": true
+      "featured": false
     },
     {
       "title": "ChronosNote",
@@ -116,7 +138,7 @@
         { "name": "JWT", "category": "Tooling & QA" }
       ],
       "github": "https://github.com/CandidoAg/ChronosNote",
-      "link": "https://github.com/CandidoAg/ChronosNote",
+      "link": "https://notion-fullstack.vercel.app/",
       "featured": false
     },
     {
@@ -147,7 +169,7 @@
       ],
       "github": "https://github.com/CandidoAg/retrovault",
       "link": "#",
-      "featured": false
+      "featured": true
     },
     {
       "title": "AXON-OS",

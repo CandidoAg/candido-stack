@@ -25,6 +25,8 @@ const exceptions: Record<string, string> = {
   "Cloudflare": "simple-icons:cloudflare",
   "Minikube": "simple-icons:kubernetes",
   "Kubernetes": "simple-icons:kubernetes",
+  "Auth.js": "authjs",
+  "BlockNote": "blocknote",
 };
 
 export function getIconName(tag: string): string {

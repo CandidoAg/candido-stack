@@ -81,6 +81,28 @@
   ],
   "projects": [
     {
+      "title": "OpenNotion",
+      "description": "All-in-one open-source Notion-style workspace focused on data sovereignty, block-based rich editing (BlockNote), Auth.js v5 authentication, modular monolith on Next.js 16 + Prisma, and automated CI/CD with Docker and GitHub Actions.",
+      "tags": [
+        { "name": "Next.js", "category": "Core Stack", "important": true },
+        { "name": "TypeScript", "category": "Core Stack", "important": true },
+        { "name": "React", "category": "Frontend", "important": true },
+        { "name": "Tailwind CSS", "category": "Frontend", "important": true },
+        { "name": "Prisma", "category": "Data & Ops", "important": true },
+        { "name": "PostgreSQL", "category": "Data & Ops", "important": true },
+        { "name": "Docker", "category": "Data & Ops", "important": true },
+        { "name": "GitHub Actions", "category": "Data & Ops", "important": true },
+        { "name": "Auth.js", "category": "Core Stack" },
+        { "name": "BlockNote", "category": "Frontend" },
+        { "name": "Shadcn UI", "category": "Frontend" },
+        { "name": "pnpm", "category": "Tooling & QA" }
+      ],
+      "github": "https://github.com/CandidoAg/open-notion",
+      "image": "/images/notion",
+      "link": "https://github.com/CandidoAg/open-notion",
+      "featured": false
+    },
+    {
       "title": "E-Commerce Microservices Platform",
       "description": "Distributed e-commerce platform built in Go featuring an API Gateway, Zero Trust security (BOLA/IDOR mitigation), Clean Architecture, Kubernetes (Minikube) orchestration, PowerShell smart automation scripts, secure Cloudflare tunnels, and comprehensive observability with Grafana/Loki.",
       "tags": [
@@ -147,7 +169,7 @@
       ],
       "github": "https://github.com/CandidoAg/retrovault",
       "link": "#",
-      "featured": false
+      "featured": true
     },
     {
       "title": "AXON-OS",
