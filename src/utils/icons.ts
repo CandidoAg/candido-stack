@@ -11,6 +11,7 @@ const exceptions: Record<string, string> = {
   "Grails": "grails", 
   "Spock": "spock",
   ".NET 8": "simple-icons:dotnet",
+  ".NET 10": "simple-icons:dotnet",
   "C#": "simple-icons:csharp",
   "JWT": "jwt",
   "GitHub Actions": "simple-icons:githubactions",
@@ -27,6 +28,7 @@ const exceptions: Record<string, string> = {
   "Kubernetes": "simple-icons:kubernetes",
   "Auth.js": "authjs",
   "BlockNote": "blocknote",
+  "SQL Server": "simple-icons:microsoftsqlserver"
 };
 
 export function getIconName(tag: string): string {

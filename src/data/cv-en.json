@@ -3,12 +3,12 @@
     "name": "Cándido Aguilar",
     "role": "Senior Full Stack Developer",
     "specialty": "Specialized in critical systems.",
-    "description": "My approach combines backend robustness with the agility of modern architectures, distributed microservices in Go, and AI agent orchestration.",
-    "featuredSkills": [".NET 8", "Go", "Kubernetes", "TypeScript", "React", "Docker"],
+    "description": "Full-stack engineer focused on mission-critical platforms, payment and reconciliation workflows, modern web architectures, distributed services in Go, and AI agent orchestration.",
+    "featuredSkills": [".NET", "Angular", "Go", "TypeScript", "React", "Docker"],
     "about": [
-      { "paragraph1": "<span class='highlight'>Senior Full-stack Engineer</span> with a core focus on building <span class='highlight'>robust, scalable, and secure</span> software. My career has specialized in designing high-availability <span class='highlight'>critical platforms</span> for international government procedures and consular services." },
-      { "paragraph2": "I have extensive experience developing complex transactional workflows and ensuring <span class='highlight'>data integrity</span> under strict security standards, seamlessly integrating enterprise environments like <span class='highlight'>SAP</span> and large-scale payment gateways." },
-      { "paragraph3": "Driven by technical evolution, I rigorously apply <span class='highlight'>Hexagonal Architecture, DDD, and Zero Trust</span> patterns, bridging enterprise ecosystems like <span class='highlight'>.NET 8 / Java / Go</span> with cloud-native Kubernetes (Minikube) agility, asynchronous messaging with <span class='highlight'>Apache Kafka</span>, and emerging local <span class='highlight'>AI agent orchestration</span>." }
+      { "paragraph1": "<span class='highlight'>Senior Full-stack Engineer</span> focused on building <span class='highlight'>robust, scalable, and secure</span> software. My career spans high-availability <span class='highlight'>critical platforms</span>, evolving from international government and consular systems to core <span class='highlight'>payment, billing, and reconciliation</span> workflows." },
+      { "paragraph2": "I have hands-on experience delivering complex transactional flows and protecting <span class='highlight'>data integrity</span> under strict security requirements, working with payment gateways, enterprise integrations like <span class='highlight'>SAP</span>, and relational databases." },
+      { "paragraph3": "Driven by continuous technical evolution, I apply <span class='highlight'>Hexagonal Architecture, DDD, and Zero Trust</span> principles across ecosystems like <span class='highlight'>.NET, Angular, Java, and Go</span>, alongside <span class='highlight'>Docker / Kubernetes</span>, event-driven messaging, and local <span class='highlight'>AI agent orchestration</span>." }
     ]
   },
   "experience": [
@@ -17,26 +17,54 @@
       "company": "CM.com",
       "position": "Full stack Developer",
       "period": "Sept 2021 — Present",
-      "description": "Development and maintenance of a critical large-scale government services platform for managing international procedures and transactions.",
-      "details": [
-        "Development of architecture and technical evolution of government platforms.",
-        "Integration of payment gateways and E2E user flows (UI to Backend).",
-        "Backend with Groovy/Grails and build automation with Gradle.",
-        "Dynamic interfaces with HTML, CSS, JavaScript, TypeScript, and Bootstrap.",
-        "Administration of high-transaction MySQL databases.",
-        "Deployment and management of WAR applications on Apache Tomcat servers.",
-        "Version control and technical collaboration using GitHub."
-      ],
-      "tags": [
-        { "name": "Groovy", "category": "Core Stack" },
-        { "name": "JavaScript", "category": "Core Stack" },
-        { "name": "MySQL", "category": "Data & Ops" },
-        { "name": "HTML5", "category": "Frontend" },
-        { "name": "CSS3", "category": "Frontend" },
-        { "name": "Bootstrap", "category": "Frontend" },
-        { "name": "Grails", "category": "Core Stack" },
-        { "name": "Spock", "category": "Tooling & QA" },
-        { "name": "Gradle", "category": "Tooling & QA" }
+      "description": "Over 5 years building large-scale mission-critical platforms, evolving from high-transaction government services to core billing and financial reconciliation systems.",
+      "roles": [
+        {
+          "title": "Central Payment — Full stack Developer",
+          "period": "Feb 2026 — Present",
+          "description": "Software development in the Central Payment team for a unified end-to-end payments platform (billing, reconciliation, and multi-currency payouts), featuring a merchant portal (refunds, chargebacks, and reporting), a payment service API, and partner support (revenue share and reporting).",
+          "details": [
+            "Full-stack feature delivery for reconciliation, billing, merchant portal, and reporting workflows using Angular, TypeScript, and .NET.",
+            "Working across layers as needed to ship end-to-end functionality, including querying and troubleshooting on SQL Server.",
+            "Setting up tunnels via MobaXterm to query databases and troubleshoot internal environments.",
+            "Deployment verification in Rancher via team CI/CD pipelines and GitOps workflows with Argo.",
+            "Remediation of code quality and static analysis issues in SonarQube."
+          ],
+          "tags": [
+            { "name": "Angular", "category": "Frontend" },
+            { "name": "TypeScript", "category": "Core Stack" },
+            { "name": ".NET 10", "category": "Core Stack" },
+            { "name": "SQL Server", "category": "Data & Ops" },
+            { "name": "Rancher", "category": "Data & Ops" },
+            { "name": "Argo", "category": "Data & Ops" },
+            { "name": "SonarQube", "category": "Tooling & QA" }
+          ]
+        },
+        {
+          "title": "Government Services — Full stack Developer",
+          "period": "Sept 2021 — Ene 2026",
+          "description": "Development and maintenance of a critical large-scale government services platform for managing international procedures and transactions.",
+          "details": [
+            "Development of architecture and technical evolution of government platforms.",
+            "Integration of payment gateways and E2E user flows (UI to Backend).",
+            "Backend with Groovy/Grails and build automation with Gradle.",
+            "Dynamic interfaces with HTML, CSS, JavaScript, TypeScript, and Bootstrap.",
+            "Administration of high-transaction MySQL databases.",
+            "Deployment and management of WAR applications on Apache Tomcat servers.",
+            "Version control and technical collaboration using GitHub."
+          ],
+          "tags": [
+            { "name": "Groovy", "category": "Core Stack" },
+            { "name": "JavaScript", "category": "Core Stack" },
+            { "name": "MySQL", "category": "Data & Ops" },
+            { "name": "HTML5", "category": "Frontend" },
+            { "name": "CSS3", "category": "Frontend" },
+            { "name": "Bootstrap", "category": "Frontend" },
+            { "name": "Grails", "category": "Core Stack" },
+            { "name": "Spock", "category": "Tooling & QA" },
+            { "name": "Gradle", "category": "Tooling & QA" }
+          ]
+        }
       ]
     },
     {
